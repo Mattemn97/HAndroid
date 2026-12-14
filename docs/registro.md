@@ -14,7 +14,8 @@ Cosa è stato fatto, cosa si è scoperto e cosa resta aperto. Le voci più recen
 - Verificato: prima pesata a piedi nudi arrivata con la 0.7.2 (peso, impedenza 487 Ω e valori calcolati).
 - `ProxyBle`: dopo una scansione fallita il callback restava registrato e ogni riavvio dava `1` (già avviata), anche a schermo acceso: ora si ferma sempre prima di ripartire.
 - Gugu (Google Mini): `packages/gugu.yaml` sul telefono, script che fanno leggere a Gugu le risposte di Assist (`conversation.process` + `tts.speak`), e plancia "Gugu" con sei pulsanti. Verificato: il riepilogo casa si sente.
-- Accesso da fuori: dominio `matteo-filippini.it` (Aruba) aggiunto a Cloudflare Free; mancano nameserver su Aruba e tunnel.
+- Accesso da fuori: dominio `matteo-filippini.it` (Aruba, DNS su Cloudflare Free), tunnel "handroid" collegato, `casa.matteo-filippini.it` → `localhost:8123`, `external_url` impostato. Il token si mette con `metti-token-tunnel.ps1` (dagli appunti, via adb).
+- Google Home: `packages/google.yaml` (progetto `casa-handroid`, esposizione esplicita, Breaker escluso) e integrazione cloud-to-cloud "Casa" in prova. Manca il collegamento dall'app Google Home, possibile dopo la propagazione DNS.
 
 **Aperto**
 - Bilancia dal bagno: a schermo acceso e in carica la scansione girava, ma la bilancia non compariva tra gli annunci ricevuti. Prima del riavvio di HA (19:47) la scansione di HAndroid risultava ferma senza errori nel log. Integrazioni BLE (ventilatore FanLamp) accantonate.

@@ -13,8 +13,11 @@ Cosa è stato fatto, cosa si è scoperto e cosa resta aperto. Le voci più recen
 
 - Verificato: prima pesata a piedi nudi arrivata con la 0.7.2 (peso, impedenza 487 Ω e valori calcolati).
 - `ProxyBle`: dopo una scansione fallita il callback restava registrato e ogni riavvio dava `1` (già avviata), anche a schermo acceso: ora si ferma sempre prima di ripartire.
+- Gugu (Google Mini): `packages/gugu.yaml` sul telefono, script che fanno leggere a Gugu le risposte di Assist (`conversation.process` + `tts.speak`), e plancia "Gugu" con sei pulsanti. Verificato: il riepilogo casa si sente.
+- Accesso da fuori: dominio `matteo-filippini.it` (Aruba) aggiunto a Cloudflare Free; mancano nameserver su Aruba e tunnel.
 
 **Aperto**
+- Bilancia dal bagno: a schermo acceso e in carica la scansione girava, ma la bilancia non compariva tra gli annunci ricevuti. Prima del riavvio di HA (19:47) la scansione di HAndroid risultava ferma senza errori nel log. Integrazioni BLE (ventilatore FanLamp) accantonate.
 - MIUI (12T, HyperOS) sospende a schermo spento anche la scansione con filtri: `BtGatt.ScanManager: screen is off, force suspend scan`, a volte `MIUI PERMISSION DENIED`. I filtri di B4 non bastano su Xiaomi: le pesate arrivano solo a schermo acceso.
 
 ## 2026-11-21 · 0.7.1: interfaccia nuova

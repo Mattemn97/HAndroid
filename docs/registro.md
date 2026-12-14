@@ -2,6 +2,21 @@
 
 Cosa è stato fatto, cosa si è scoperto e cosa resta aperto. Le voci più recenti stanno in alto. Ogni sessione di lavoro aggiunge una voce.
 
+## 2026-12-14 · 0.7.2: bilancia Xiaomi a schermo spento, plancia Salute, voce per Assist
+
+**Voce (spec 0011):** servizio Wyoming in Kotlin su 127.0.0.1:10300 con il riconoscimento vocale di Android. Sul 12T il pacchetto `it-IT` offline c'è e accetta l'audio da pipe, ma con `RECORD_AUDIO` negato restituisce risultati vuoti ("empty final recognition results"): il permesso ora si chiede all'apertura dell'app. Da verificare dopo il permesso. Sul 12T anche `packages/voce.yaml` (frasi su misura) e assistente "Casa" in italiano.
+
+**Risultato:** Mi Body Composition Scale 2 in HA con xiaomi_ble; a schermo spento non arrivava perché il suo service data (`181B`) mancava dai filtri di spec 0005 B4. Aggiunti `181B` e `181D` (Mi Scale).
+
+**Fatto**
+- Sul 12T: `packages/salute.yaml` (pesate divise tra due persone sopra/sotto 75 kg; BMI, massa magra di Sun 2003 dall'impedenza, grasso, acqua, metabolismo Mifflin-St Jeor) e plancia `casa-salute`.
+
+- Verificato: prima pesata a piedi nudi arrivata con la 0.7.2 (peso, impedenza 487 Ω e valori calcolati).
+- `ProxyBle`: dopo una scansione fallita il callback restava registrato e ogni riavvio dava `1` (già avviata), anche a schermo acceso: ora si ferma sempre prima di ripartire.
+
+**Aperto**
+- MIUI (12T, HyperOS) sospende a schermo spento anche la scansione con filtri: `BtGatt.ScanManager: screen is off, force suspend scan`, a volte `MIUI PERMISSION DENIED`. I filtri di B4 non bastano su Xiaomi: le pesate arrivano solo a schermo acceso.
+
 ## 2026-11-21 · 0.7.1: interfaccia nuova
 
 **Risultato:** schermata dell'app rifatta; installata sul 12T sopra la 0.7.0 senza disinstallare (stessa firma, build `usb`).

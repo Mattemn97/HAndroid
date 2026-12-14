@@ -20,12 +20,16 @@
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />
+    <!-- il riconoscimento vocale lo chiede anche se l'audio arriva da HA e non dal microfono -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
     <uses-feature android:name="android.hardware.usb.host" android:required="false" />
 
     <!-- per aprire Tailscale da "Usa da fuori casa" (visibilità dei pacchetti, Android 11+) -->
     <queries>
         <package android:name="com.tailscale.ipn" />
+        <!-- riconoscimento vocale del telefono per Assist (spec 0011) -->
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
     </queries>
 
     <application

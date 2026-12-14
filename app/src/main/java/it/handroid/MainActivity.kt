@@ -373,6 +373,7 @@ class MainActivity : Activity() {
         /** Permessi chiesti all'utente (o concessi da soli se l'app è device owner). */
         fun runtimePermissions(): Array<String> = buildList {
             if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
+            add(Manifest.permission.RECORD_AUDIO)  // riconoscimento vocale per Assist (spec 0011)
             if (Build.VERSION.SDK_INT >= 31) {
                 add(Manifest.permission.BLUETOOTH_SCAN)
                 add(Manifest.permission.BLUETOOTH_CONNECT)

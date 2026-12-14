@@ -62,6 +62,8 @@ class HaService : Service() {
             // add-on (M3): API locale su 127.0.0.1:8099 e avvio automatico, nei processi :addonN
             it.handroid.addon.AddonManager.avvia(this)
             Tunnel.avvia(this)
+            // voce in testo per Assist (spec 0011): servizio Wyoming su 127.0.0.1:10300
+            if (Build.VERSION.SDK_INT >= 33) it.handroid.voce.Wyoming.avvia(this)
             thread(name = "hass") { runAndSupervise() }
             thread(name = "watchdog", isDaemon = true) { watchdog() }
         }

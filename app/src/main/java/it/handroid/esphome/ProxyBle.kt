@@ -104,7 +104,7 @@ class ProxyBle private constructor(private val ctx: Context, private val adapter
             grezzi?.let { g -> r.scanRecord?.bytes?.let { g(r.device.address, CodecBle.taglia(it.copyOf(minOf(it.size, BleAdv.MAX_ANNUNCIO)))) } }
         }
         override fun onBatchScanResults(l: MutableList<ScanResult>) = l.forEach { onScanResult(0, it) }
-        override fun onScanFailed(e: Int) { Log.w(TAG, "Scansione BLE fallita: $e"); scansione = false; statoCambiato(MsgBle.STATO_FAILED) }
+        override fun onScanFailed(e: Int) { Log.w(TAG, "Scansione BLE fallita: $e"); ferma(); statoCambiato(MsgBle.STATO_FAILED) }
     }
 
     private fun annuncio(r: ScanResult): Annuncio {
@@ -289,7 +289,7 @@ class ProxyBle private constructor(private val ctx: Context, private val adapter
             override fun onReceive(c: Context, i: Intent) {
                 if (i.action == BluetoothAdapter.ACTION_STATE_CHANGED &&
                     i.getIntExtra(BluetoothAdapter.EXTRA_STATE, 0) != BluetoothAdapter.STATE_ON) { scansione = false; return }
-                if (scansione) ferma()
+                ferma() // anche dopo un fallimento: il callback resta registrato e il riavvio darebbe "già avviata" (1)
                 aggiornaScansione()
             }
         }, IntentFilter().apply {
@@ -316,7 +316,8 @@ class ProxyBle private constructor(private val ctx: Context, private val adapter
          */
         private fun filtriSchermoSpento(): List<ScanFilter> {
             fun uuid16(u: Int) = ParcelUuid(UUID.fromString("%08x-0000-1000-8000-00805f9b34fb".format(u)))
-            val servizi = listOf(0xFE95, 0x181A, 0xFCD2, 0xFDCD, 0xFE9F, 0xFEAA).map {
+            // 0x181B e 0x181D: bilance (Mi Body Composition Scale 2 e Mi Scale)
+            val servizi = listOf(0xFE95, 0x181A, 0x181B, 0x181D, 0xFCD2, 0xFDCD, 0xFE9F, 0xFEAA).map {
                 ScanFilter.Builder().setServiceData(uuid16(it), ByteArray(0)).build()
             }
             val produttori = listOf(0x0499, 0xEC88, 0x0969).map {

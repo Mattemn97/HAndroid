@@ -1,4 +1,4 @@
-/* Stile della pagina di HAndroid, sopra mf-theme.css (condiviso con https://mattemn97.github.io) */
+/* Stile della pagina di HAndroid, sopra mf-theme.css (condiviso con https://www.matteo-filippini.it/) */
 .azioni { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
 .schede { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: 1.2rem; }
 .schede h2 { font-size: 1.05rem; margin-bottom: .4rem; }
